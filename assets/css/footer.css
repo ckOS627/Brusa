@@ -1,0 +1,26 @@
+/* Footer styles - minimal, responsive, uses site colors */
+:root{--azul:#1C3F60;--amarelo:#F5C518;--muted:#777}
+.site-footer{background:#fff;padding:36px 18px;border-top:1px solid #eee;color:#2e2e2e;font-family:inherit}
+.site-footer .footer-inner{display:flex;gap:24px;max-width:1200px;margin:0 auto;align-items:flex-start}
+.site-footer .footer-col{flex:1;min-width:160px}
+.site-footer .logo{font-family:'Playfair Display',serif;color:var(--azul);font-size:1.5rem;font-weight:700;margin-bottom:6px}
+.site-footer .tag{color:var(--muted);font-size:0.95rem}
+.site-footer h4{color:var(--azul);margin-bottom:8px;font-size:1rem}
+.site-footer ul{list-style:none;padding:0;margin:0}
+.site-footer a{color:var(--azul);text-decoration:none}
+.site-footer a:hover{text-decoration:underline}
+.newsletter-form{display:flex;gap:8px;margin-top:8px}
+.newsletter-form input{flex:1;padding:8px 10px;border:1px solid #e5e5e5;border-radius:6px}
+.newsletter-form button{background:var(--azul);color:#fff;border:none;padding:8px 12px;border-radius:6px;cursor:pointer}
+.socials{display:flex;gap:8px;margin-top:10px}
+.social{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:6px;background:var(--azul);color:#fff;text-decoration:none;font-weight:700}
+.social svg{width:18px;height:18px;display:block}
+.social:hover{background:var(--amarelo);color:var(--azul)}
+.payments{display:flex;gap:10px;align-items:center}
+.pay-icon{display:inline-flex;align-items:center;justify-content:center;padding:6px 10px;border-radius:6px;background:#f5f5f5;border:1px solid #eee;color:#333;font-weight:700;font-size:0.85rem}
+.footer-bottom{max-width:1200px;margin:18px auto 0;display:flex;justify-content:space-between;align-items:center;padding-top:18px;border-top:1px solid #f0f0f0;color:var(--muted);font-size:0.9rem}
+
+@media (max-width:800px){
+  .site-footer .footer-inner{flex-direction:column;gap:18px}
+  .footer-bottom{flex-direction:column;gap:8px;text-align:center}
+}

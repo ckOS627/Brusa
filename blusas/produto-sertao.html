@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Brusa Sertão — Brusa</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root{--azul:#1C3F60;--amarelo:#F5C518;--bg:#F8F9FB}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Poppins',sans-serif;background:var(--bg);color:#2E2E2E}
+    header{position:fixed;top:0;left:0;right:0;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.04);
+      display:flex;align-items:center;justify-content:space-between;padding:18px 60px;z-index:1200}
+    .logo{font-family:'Playfair Display',serif;color:var(--azul);font-size:1.8rem;font-weight:700}
+    nav ul{display:flex;gap:28px;list-style:none;align-items:center}
+    nav a{color:var(--azul);text-decoration:none;font-weight:500}
+    nav a:hover{color:var(--amarelo)}
+    .icone-carrinho{position:relative;background:var(--azul);color:#fff;border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1.05rem}
+    .icone-carrinho:hover{background:var(--amarelo);color:var(--azul)}
+    #contadorCarrinho{position:absolute;top:-6px;right:-6px;background:var(--amarelo);color:var(--azul);width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+    main{display:flex;gap:70px;align-items:flex-start;padding:160px 60px 80px;max-width:1200px;margin:0 auto}
+      .imagens{flex:1;min-width:380px;text-align:center;position:relative;}
+      .imagem-wrapper {
+        position: relative;
+        overflow: hidden;
+        border-radius: 14px;
+        box-shadow: 0 10px 28px rgba(0,0,0,.08);
+        cursor: zoom-in;
+        width: 100%;
+        max-width: 520px;
+        margin: 0 auto;
+      }
+      .imagem-principal{
+        width: 100%;
+        transition: transform .5s ease;
+        display: block;
+      }
+      .imagem-wrapper:hover .imagem-principal {
+        transform: scale(1.5);
+      }
+    .miniaturas{display:flex;gap:12px;justify-content:center;margin-top:18px}
+    .miniaturas img{width:86px;height:86px;object-fit:cover;border-radius:10px;cursor:pointer;border:2px solid transparent;box-shadow:0 3px 8px rgba(0,0,0,.05)}
+    .miniaturas img.ativo{border-color:var(--amarelo);transform:scale(1.06)}
+    .detalhes{flex:1;min-width:380px}
+    .detalhes h1{font-family:'Playfair Display',serif;color:var(--azul);font-size:2.4rem;margin-bottom:12px}
+    .preco-container {margin-bottom: 20px;}
+    .preco{display: flex; align-items: center; gap: 12px; margin-bottom: 8px;}
+    .preco-original {color: #999; text-decoration: line-through; font-size: 1.1rem;}
+    .preco-atual {color: var(--azul); font-size: 1.8rem; font-weight: 700;}
+    .cashback-badge {
+        display: inline-block;
+        background: var(--amarelo);
+        color: var(--azul);
+        padding: 4px 10px;
+        border-radius: 4px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+    .economia {
+        font-size: 0.9rem;
+        color: #2ecc71;
+        font-weight: 500;
+    }
+    .descricao{color:#444;line-height:1.8;margin-bottom:22px;font-size:1.02rem}
+    .quantidade-wrapper {display: flex; align-items: center; gap: 12px; margin-bottom: 20px;}
+    .quantidade-label {color: var(--azul); font-weight: 600;}
+    .quantidade-controls {display: flex; align-items: center; border: 1px solid #ddd; border-radius: 6px;}
+    .quantidade-btn {background: none; border: none; padding: 8px 12px; cursor: pointer; font-size: 1.2rem;}
+    .quantidade-input {width: 50px; text-align: center; border: none; font-size: 1rem;}
+    .share-buttons {display: flex; gap: 10px; margin-top: 20px;}
+    .share-btn {
+        display: flex; 
+        align-items: center; 
+        gap: 6px; 
+        padding: 8px 16px; 
+        border: none;
+        border-radius: 20px; 
+        background: var(--azul); 
+        color: #fff;
+        cursor: pointer; 
+        transition: all 0.3s;
+        font-weight: 500;
+    }
+    .share-btn:hover {
+        background: var(--amarelo);
+        color: var(--azul);
+    }
+    .share-btn svg {
+        transition: all 0.3s;
+    }
+    .share-btn:hover svg {
+        fill: var(--azul);
+    }
+    .politicas {margin-top: 30px; padding: 20px; background: #f8f8f8; border-radius: 8px;}
+    .politicas h3 {font-size: 1.1rem; color: var(--azul); margin-bottom: 12px;}
+    .politicas p {font-size: 0.9rem; color: #666; margin-bottom: 8px;}
+    .opcoes{margin-bottom:18px;position:relative}
+    .opcoes label{display:block;color:var(--azul);font-weight:600;margin-bottom:10px}
+    .tamanhos,.cores{display:flex;gap:10px;flex-wrap:wrap}
+    .tamanhos button,.cores button{border:1.8px solid var(--azul);padding:10px 16px;border-radius:22px;background:#fff;cursor:pointer;transition:all .18s}
+    .tamanhos button.ativo,.cores button.ativo{background:var(--azul);color:#fff}
+    .opcoes.required .tamanhos{animation:shake 0.5s}
+    .opcoes.required label::after{content:'*';color:#e74c3c;margin-left:4px}
+    .erro-tamanho{display:none;color:#e74c3c;font-size:0.85rem;margin-top:8px}
+    .opcoes.required .erro-tamanho{display:block}
+    @keyframes shake{
+      0%,100%{transform:translateX(0)}
+      25%{transform:translateX(-4px)}
+      75%{transform:translateX(4px)}
+    }
+    .btn-compra{background:var(--amarelo);color:var(--azul);border:none;padding:14px 36px;border-radius:36px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.08)}
+    .btn-compra:hover{background:var(--azul);color:#fff;transform:translateY(-2px)}
+    .btn-tamanho { 
+        border: 1.8px solid var(--azul);
+        padding: 10px 16px;
+        border-radius: 22px;
+        background: #fff;
+        cursor: pointer;
+        transition: all .18s;
+    }
+    .btn-tamanho.ativo {
+        background: var(--azul);
+        color: #fff;
+    }
+    .erro-tamanho {
+        display: none;
+        color: #e74c3c;
+        margin-top: 8px;
+        font-size: 0.9rem;
+    }
+    /* cart sidebar */
+    .overlay{position:fixed;inset:0;background:rgba(0,0,0,0.36);display:none;z-index:1500}
+    .overlay.ativo{display:block}
+    .carrinho{position:fixed;top:0;right:0;width:100%;max-width:420px;height:100vh;background:#fff;
+      transform:translateX(100%);transition:transform .4s cubic-bezier(0.4, 0, 0.2, 1);z-index:2000;
+      display:flex;flex-direction:column;box-shadow:-2px 0 12px rgba(0,0,0,0.15);}
+    .carrinho.ativo{transform:translateX(0)}
+    .carrinho header{padding:20px;border-bottom:1px solid #e5e5e5;background:#fff;
+      display:flex;justify-content:space-between;align-items:center;position:relative}
+    .carrinho header h2{margin:0;font-family:'Poppins',sans-serif;color:#111;
+      font-size:1rem;font-weight:500;text-transform:uppercase;letter-spacing:0.5px}
+    .fechar-carrinho{background:none;border:0;padding:8px;font-size:1.2rem;cursor:pointer;
+      color:#666;transition:color .2s;line-height:1}
+    .fechar-carrinho:hover{color:#111}
+    .carrinho-conteudo{padding:0;overflow-y:auto;flex:1;background:#fff}
+    .item-carrinho{display:flex;padding:20px;border-bottom:1px solid #e5e5e5;position:relative;gap:15px}
+    .item-carrinho img{width:100px;height:100px;object-fit:cover;background:#f7f7f7;border:1px solid #e5e5e5}
+    .item-info{flex:1;padding-right:30px}
+    .item-info h4{margin:0 0 8px;color:#111;font-size:0.9rem;font-weight:500;text-transform:uppercase}
+    .item-info p{margin:0;color:#666;font-size:1rem;font-weight:500}
+    .remover{position:absolute;right:20px;top:50%;transform:translateY(-50%);
+      background:none;border:0;color:#999;cursor:pointer;padding:8px;font-size:1.1rem;
+      transition:color .2s;display:flex;align-items:center;justify-content:center}
+    .remover:hover{color:#111}
+    .carrinho footer{padding:20px;border-top:1px solid #e5e5e5;background:#fff}
+    .subtotal{display:flex;justify-content:space-between;align-items:center;
+      margin-bottom:20px;padding-bottom:15px;border-bottom:1px solid #e5e5e5}
+    .subtotal span{font-size:0.9rem;text-transform:uppercase;letter-spacing:0.5px}
+    .subtotal strong{font-size:1.1rem;font-weight:600}
+    .checkout{background:#111;color:#fff;border:0;width:100%;padding:16px;
+      font-size:0.9rem;font-weight:500;text-transform:uppercase;letter-spacing:0.5px;
+      border-radius:4px;cursor:pointer;transition:all .2s}
+    .checkout:hover{background:var(--amarelo);color:#111}
+    .carrinho-vazio{text-align:center;padding:60px 20px}
+    .carrinho-vazio p{margin:0;color:#666;font-size:0.9rem;text-transform:uppercase;letter-spacing:0.5px}
+    footer{padding:40px 20px;text-align:center;color:#888;border-top:1px solid #eee;margin-top:40px}
+    @media(max-width:900px){header{padding:14px 22px}main{padding:120px 18px;flex-direction:column;gap:30px}.carrinho{width:100%}}
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">BRUSA</div>
+    <nav>
+      <ul>
+        <!-- Usar caminhos relativos corretos: esta página está em /blusas/, então subir 1 nível com ../ -->
+        <li><a href="../index.html">Início</a></li>
+        <li><a href="../colecoes.html">Coleções</a></li>
+        <li><a href="../regioes.html">Regiões</a></li>
+        <li><a href="../sobre.html">Sobre</a></li>
+        <li><a href="../contato.html">Contato</a></li>
+      </ul>
+    </nav>
+
+    <div class="icone-carrinho" id="abrirCarrinho" aria-label="Abrir carrinho" title="Abrir carrinho">
+      🛒
+      <span id="contadorCarrinho">0</span>
+    </div>
+  </header>
+
+  <main>
+    <!--
+      INSTRUÇÕES PARA TROCA DE IMAGENS DO PRODUTO
+      - As imagens dos produtos ficam no diretório: Imagens/
+      - Para trocar a imagem principal, substitua o arquivo citado no atributo src abaixo
+        (por exemplo: Imagens/brusa-sertao.jpg) ou altere o caminho para o novo arquivo.
+      - Recomendações: largura ~1000px (ou proporcional), formato .jpg/.webp/.png, manter aspecto consistente.
+      - Atualize também as miniaturas abaixo caso queira versões alternativas.
+      - Se adicionar uma nova imagem, mantenha o nome simples (sem espaços) e atualize o src aqui
+        e/ou nos arrays de produtos (em colecoes.html) se aplicável.
+      - O atributo onerror aplica um fallback transparente mínimo para evitar quebra visual se o arquivo
+        estiver ausente. Substitua 'data:image/gif;...' por um placeholder seu se preferir.
+    -->
+
+    <section class="imagens">
+        <div class="imagem-wrapper">
+          <img id="imagemPrincipal" class="imagem-principal" src="../Imagens/brusa-teste2.png" alt="Brusa Sertão"
+            onerror="this.onerror=null;this.src='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==';">
+        </div>
+
+      <!-- miniaturas: troque os src para outras imagens se necessário -->
+      <div class="miniaturas">
+        <img src="../Imagens/brusa-teste2.png" class="ativo" alt="" onerror="this.onerror=null;this.src='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=='">
+        <img src="../Imagens/brusa-teste.png" alt="" onerror="this.onerror=null;this.src='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=='">
+        <img src="../Imagens/brusa-teste2.png" alt="" onerror="this.onerror=null;this.src='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=='">
+      </div>
+    </section>
+
+    <section class="detalhes">
+      <h1>Brusa Sertão</h1>
+      <div class="preco-container">
+        <div class="preco">
+          <span class="preco-original">R$ 149,90</span>
+          <span class="preco-atual">R$ 99,90</span>
+          <span class="cashback-badge">10% de desconto</span>
+        </div>
+        <div class="economia">Economize R$ 50,00</div>
+      </div>
+      
+      <div class="descricao">
+        <p>Experimente o conforto e estilo únicos da Brusa Sertão. Confeccionada com tecido premium de alta qualidade, 
+        esta peça versátil combina a tradição do sertão com um design contemporâneo. Perfeita para diversas ocasiões, 
+        desde o casual ao semi-formal.</p>
+        
+        <ul style="margin-top: 15px; list-style-type: none;">
+          <li>✓ Tecido de alta qualidade</li>
+          <li>✓ Confortável e durável</li>
+          <li>✓ Design exclusivo</li>
+          <li>✓ Produção artesanal</li>
+        </ul>
+      </div>
+
+    <div class="opcoes" id="opcoes-tamanho">
+        <label>Tamanho</label>
+        <div class="tamanhos" id="tamanhos">
+            <button type="button" class="btn-tamanho" data-tamanho="P">P</button>
+            <button type="button" class="btn-tamanho" data-tamanho="M">M</button>
+            <button type="button" class="btn-tamanho" data-tamanho="G">G</button>
+            <button type="button" class="btn-tamanho" data-tamanho="GG">GG</button>
+        </div>
+        <div class="erro-tamanho">
+            Por favor, selecione um tamanho antes de adicionar ao carrinho
+        </div>
+    </div>
+
+    <div class="quantidade-wrapper">
+        <span class="quantidade-label">Quantidade:</span>
+        <div class="quantidade-controls">
+            <button type="button" class="quantidade-btn" id="diminuirQuant">-</button>
+            <input type="number" class="quantidade-input" id="quantidade" value="1" min="1" max="10">
+            <button type="button" class="quantidade-btn" id="aumentarQuant">+</button>
+        </div>
+    </div>
+
+    <button class="btn-compra" id="adicionarCarrinho">Adicionar ao Carrinho</button>
+
+    <div class="share-buttons">
+        <button class="share-btn" data-rede="whatsapp">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 0C5.373 0 0 5.373 0 12c0 2.503.76 4.832 2.062 6.762L.714 23.25l4.488-1.348C7.032 23.218 9.427 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm.055 19.975c-1.798 0-3.348-.568-4.574-1.627l-3.188.954.975-3.188c-1.06-1.226-1.627-2.776-1.627-4.574 0-4.418 3.582-8 8-8s8 3.582 8 8-3.582 8-8 8z"/>
+            </svg>
+            Compartilhar
+        </button>
+        <button class="share-btn" data-rede="facebook">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M24 12c0-6.627-5.373-12-12-12S0 5.373 0 12c0 5.99 4.388 10.954 10.125 11.854V15.47H7.078V12h3.047V9.356c0-3.007 1.792-4.668 4.533-4.668 1.312 0 2.686.234 2.686.234v2.953H15.83c-1.49 0-1.955.925-1.955 1.874V12h3.328l-.532 3.469h-2.796v8.385C19.612 22.954 24 17.99 24 12z"/>
+            </svg>
+            Compartilhar
+        </button>
+    </div>
+
+    <div class="politicas">
+        <h3>Política de Trocas e Devoluções</h3>
+        <p>✓ Prazo de 7 dias para trocas e devoluções</p>
+        <p>✓ Produto deve estar em perfeito estado e com etiquetas</p>
+        <p>✓ Frete grátis em trocas por defeito de fabricação</p>
+        <p>✓ Entre em contato com nosso suporte para iniciar uma troca</p>
+    </div>
+    </section>
+  </main>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="carrinho" id="carrinho">
+    <header>
+      <h2>Carrinho</h2>
+      <button class="fechar-carrinho" id="fecharCarrinho" aria-label="Fechar carrinho">×</button>
+    </header>
+    <div class="carrinho-conteudo" id="carrinhoConteudo">
+      <div class="carrinho-vazio">
+        <p>Seu carrinho está vazio</p>
+      </div>
+    </div>
+    <footer>
+      <div class="subtotal">
+        <span>Subtotal</span>
+        <strong id="subtotalValor">R$ 0,00</strong>
+      </div>
+      <button class="checkout" id="btnCheckout">Finalizar Compra</button>
+    </footer>
+  </aside>
+
+  <!-- Shared footer placeholder -->
+  <div id="site-footer" data-include="../includes/footer.html"></div>
+
+  <link rel="stylesheet" href="../assets/css/footer.css">
+  <script src="../assets/js/footer-loader.js" defer></script>
+
+<script>
+    // Miniaturas
+    const miniaturas = document.querySelectorAll('.miniaturas img');
+    const imagemPrincipal = document.getElementById('imagemPrincipal');
+    miniaturas.forEach(img => {
+      img.addEventListener('click', () => {
+        miniaturas.forEach(i => i.classList.remove('ativo'));
+        img.classList.add('ativo');
+        imagemPrincipal.src = img.src;
+      });
+    });
+
+    // Variáveis globais
+    let tamanhoSelecionado = null;
+    const mensagemErro = document.querySelector('.erro-tamanho');
+    const botoesTamanho = document.querySelectorAll('.btn-tamanho');
+    const adicionarCarrinhoBtn = document.getElementById('adicionarCarrinho');
+    const abrirCarrinhoBtn = document.getElementById('abrirCarrinho');
+    const fecharCarrinhoBtn = document.getElementById('fecharCarrinho');
+    const overlay = document.getElementById('overlay');
+    const carrinho = document.getElementById('carrinho');
+    const carrinhoConteudo = document.getElementById('carrinhoConteudo');
+    const contadorCarrinhoEl = document.getElementById('contadorCarrinho');
+
+    // Controle de seleção de tamanho
+    botoesTamanho.forEach(botao => {
+      botao.addEventListener('click', () => {
+        // Remove seleção anterior
+        botoesTamanho.forEach(b => b.classList.remove('ativo'));
+        // Marca o novo botão como selecionado
+        botao.classList.add('ativo');
+        // Guarda o tamanho selecionado
+        tamanhoSelecionado = botao.dataset.tamanho;
+        // Esconde mensagem de erro se estava visível
+        mensagemErro.style.display = 'none';
+      });
+    });
+
+    // Seletores de cor
+    document.querySelectorAll('.cores button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const grupo = btn.parentElement;
+        grupo.querySelectorAll('button').forEach(b => b.classList.remove('ativo'));
+        btn.classList.add('ativo');
+      });
+    });
+
+    // Carrinho com localStorage
+    let itensCarrinho = JSON.parse(localStorage.getItem('carrinhoBrusa')) || [];
+
+    function salvarCarrinho() {
+      localStorage.setItem('carrinhoBrusa', JSON.stringify(itensCarrinho));
+    }
+
+    function atualizarCarrinhoUI() {
+      contadorCarrinhoEl.textContent = itensCarrinho.length;
+      if(itensCarrinho.length === 0) {
+        carrinhoConteudo.innerHTML = `
+          <div class="carrinho-vazio">
+            <p>Seu carrinho está vazio</p>
+          </div>`;
+        document.getElementById('subtotalValor').textContent = 'R$ 0,00';
+        return;
+      }
+      
+      const subtotal = itensCarrinho.reduce((total, item) => total + item.preco, 0);
+      document.getElementById('subtotalValor').textContent = `R$ ${subtotal.toFixed(2)}`;
+      
+      carrinhoConteudo.innerHTML = itensCarrinho.map((it, idx)=>`
+        <div class="item-carrinho">
+          <img src="${it.imagem}" alt="${it.nome}">
+          <div class="item-info">
+            <h4>${it.nome}</h4>
+            <p>R$ ${it.preco.toFixed(2)} ${it.tamanho ? `- Tam. ${it.tamanho}` : ''}</p>
+          </div>
+          <button class="remover" data-index="${idx}" aria-label="Remover item">✕</button>
+        </div>
+      `).join('');
+      
+      carrinhoConteudo.querySelectorAll('.remover').forEach(btn=>{
+        btn.addEventListener('click', e=>{
+          const i = parseInt(e.target.dataset.index,10);
+          itensCarrinho.splice(i,1);
+          salvarCarrinho();
+          atualizarCarrinhoUI();
+        });
+      });
+    }
+
+    function abrirCarrinho() {
+      carrinho.classList.add('ativo');
+      overlay.classList.add('ativo');
+    }
+
+    function fecharCarrinho() {
+      carrinho.classList.remove('ativo');
+      overlay.classList.remove('ativo');
+    }
+
+    // Event Listeners
+    abrirCarrinhoBtn.addEventListener('click', abrirCarrinho);
+    fecharCarrinhoBtn.addEventListener('click', fecharCarrinho);
+    overlay.addEventListener('click', fecharCarrinho);
+
+    // Controle de quantidade
+    const quantidadeInput = document.getElementById('quantidade');
+    const diminuirQuant = document.getElementById('diminuirQuant');
+    const aumentarQuant = document.getElementById('aumentarQuant');
+
+    diminuirQuant.addEventListener('click', () => {
+      const valor = parseInt(quantidadeInput.value);
+      if (valor > 1) {
+        quantidadeInput.value = valor - 1;
+      }
+    });
+
+    aumentarQuant.addEventListener('click', () => {
+      const valor = parseInt(quantidadeInput.value);
+      if (valor < 10) {
+        quantidadeInput.value = valor + 1;
+      }
+    });
+
+    quantidadeInput.addEventListener('change', () => {
+      let valor = parseInt(quantidadeInput.value);
+      if (valor < 1) valor = 1;
+      if (valor > 10) valor = 10;
+      quantidadeInput.value = valor;
+    });
+
+    // Compartilhamento
+    document.querySelectorAll('.share-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const rede = btn.dataset.rede;
+        const url = encodeURIComponent(window.location.href);
+        const titulo = encodeURIComponent('Brusa Sertão - Moda artesanal do Norte de Minas');
+        
+        let shareUrl = '';
+        if (rede === 'whatsapp') {
+          shareUrl = `https://wa.me/?text=${titulo}%20${url}`;
+        } else if (rede === 'facebook') {
+          shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${url}`;
+        }
+        
+        window.open(shareUrl, '_blank', 'width=600,height=400');
+      });
+    });
+
+    // Handler para adicionar ao carrinho
+    adicionarCarrinhoBtn.addEventListener('click', () => {
+      // Verifica se um tamanho foi selecionado
+      if (!tamanhoSelecionado) {
+        // Mostra mensagem de erro
+        mensagemErro.style.display = 'block';
+        return; // Interrompe a função aqui
+      }
+
+      // Se chegou aqui, tem tamanho selecionado
+      const quantidade = parseInt(quantidadeInput.value);
+      const produto = {
+        nome: 'Brusa Sertão',
+        preco: 99.90,
+        precoOriginal: 149.90,
+        tamanho: tamanhoSelecionado,
+        quantidade: quantidade,
+        imagem: imagemPrincipal.src
+      };
+
+      // Adiciona ao carrinho e atualiza interface
+      for (let i = 0; i < quantidade; i++) {
+        itensCarrinho.push(produto);
+      }
+      salvarCarrinho();
+      atualizarCarrinhoUI();
+      abrirCarrinho();
+      
+      // Esconde mensagem de erro se estava visível
+      mensagemErro.style.display = 'none';
+    });
+
+    // Inicialização
+    atualizarCarrinhoUI();
+</script>
+</body>
+</html>

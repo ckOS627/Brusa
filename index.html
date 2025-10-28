@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brusa — Essência do Norte de Minas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* styles for clickable product cards and discount badge */
+    .produto-link { text-decoration: none; color: inherit; display: block; }
+    .produto { position: relative; overflow: hidden; }
+    .produto .badge {
+      position: absolute; top:12px; left:12px; background:#F5C518; color:#102233;
+      padding:6px 8px; border-radius:6px; font-weight:700; font-size:0.85rem; z-index:3;
+      box-shadow:0 4px 12px rgba(0,0,0,0.08);
+    }
+    .produto img { display:block; width:100%; height:auto; }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="logo">BRUSA</div>
+    <nav>
+      <ul>
+        <li><a href="colecoes.html">Coleções</a></li>
+        <li><a href="regioes.html">Regiões</a></li>
+        <li><a href="sobre.html">Sobre</a></li>
+        <li><a href="contato.html">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>O Brasil em Cada Brusa</h1>
+      <p>Vista nossa cultura! Criada para o país inteiro. Sinta em cada Brusa a cultura brasileira.</p>
+      <button onclick="window.location.href='colecoes.html'">Conheça a Coleção</button>
+    </div>
+  </section>
+
+  <section class="produtos">
+    <h2>Brusas em Destaque</h2>
+    <div class="grade-produtos">
+      <!-- card linking to produto-sertao (com badge de desconto) -->
+      <a class="produto produto-link" href="blusas/produto-sertao.html" aria-label="Abrir Brusa Sertão">
+        <span class="badge">25% de desconto</span>
+        <img src="Imagens/brusa-teste2.png" alt="Brusa Sertão">
+        <h3>Brusa Sertão</h3>
+        <p>Leveza e tradição inspiradas no Cerrado Mineiro.</p>
+        <button>Comprar</button>
+      </a>
+
+      <!-- card linking to produto-urbana -->
+      <a class="produto produto-link" href="blusas/produto-urbana.html" aria-label="Abrir Brusa Urbana">
+        <span class="badge">25% de desconto</span>
+        <img src="Imagens/brusa-teste.png" alt="Brusa Cangaço">
+        <h3>Brusa Cangaço</h3>
+        <p>Força e cor das raízes nordestinas em cada costura.</p>
+        <button>Comprar</button>
+      </a>
+
+      <!-- card linking to produto-cerrado -->
+      <a class="produto produto-link" href="blusas/produto-cerrado.html" aria-label="Abrir Brusa Gaúcha">
+        <span class="badge">25% de desconto</span>
+        <img src="Imagens/brusa-teste2.png" alt="Brusa Gaúcha">
+        <h3>Brusa Gaúcha</h3>
+        <p>Elegância fria e atemporal, com toque regional.</p>
+        <button>Comprar</button>
+      </a>
+    </div>
+  </section>
+
+  <!-- Shared footer placeholder -->
+  <div id="site-footer" data-include="includes/footer.html"></div>
+
+  <link rel="stylesheet" href="assets/css/footer.css">
+  <script src="assets/js/footer-loader.js" defer></script>
+
+</body>
+</html>

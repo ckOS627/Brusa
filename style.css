@@ -1,0 +1,344 @@
+/* ===== GLOBAL ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #FAFAFA;
+  color: #2E2E2E;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 60px;
+  border-bottom: 1px solid #EAEAEA;
+  z-index: 100;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 1.8rem;
+  color: #1C3F60;
+  letter-spacing: 2px;
+}
+
+.navbar ul {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: #1C3F60;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.navbar a:hover {
+  color: #F5C518;
+}
+
+/* ===== HERO ===== */
+.hero {
+  height: 90vh;
+  background: url('Imagens/jaume-galofre-tEf1a1IguUY-unsplash.jpg') center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+  position: relative;
+  margin-top: 80px;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 25, 50, 0.55);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  padding: 20px;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  margin-bottom: 15px;
+  color: #F5C518;
+}
+
+.hero p {
+  font-size: 1.1rem;
+  margin-bottom: 25px;
+  color: #f4f4f4;
+}
+
+.hero button {
+  background: #F5C518;
+  color: #1C3F60;
+  border: none;
+  padding: 12px 28px;
+  font-size: 1rem;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-weight: 500;
+}
+
+.hero button:hover {
+  background: #1C3F60;
+  color: #fff;
+}
+
+/* ===== PRODUTOS ===== */
+.produtos {
+  padding: 80px 60px;
+  text-align: center;
+}
+
+.produtos h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  color: #1C3F60;
+  margin-bottom: 50px;
+}
+
+.grade-produtos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 40px;
+}
+
+.produto {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  transition: 0.3s;
+  padding-bottom: 20px;
+}
+
+.produto img {
+  width: 100%;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+}
+
+.produto h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  margin: 15px 0 5px;
+  color: #1C3F60;
+}
+
+.produto p {
+  font-size: 0.95rem;
+  padding: 0 20px;
+  color: #555;
+  margin-bottom: 15px;
+}
+
+.produto button {
+  background: #1C3F60;
+  color: white;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.produto button:hover {
+  background: #F5C518;
+  color: #1C3F60;
+}
+
+.produto:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+}
+
+/* ===== REGIÕES / SEÇÕES ===== */
+.section {
+  padding: 100px 60px;
+  text-align: center;
+  background-color: #F0F0F0;
+}
+
+.section:nth-child(even) {
+  background-color: #fff;
+}
+
+.section h2 {
+  font-family: 'Playfair Display', serif;
+  color: #1C3F60;
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+.section p {
+  max-width: 700px;
+  margin: 0 auto;
+  color: #444;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background: #1C3F60;
+  text-align: center;
+  padding: 25px;
+  color: #fff;
+  font-size: 0.9rem;
+}
+
+footer p span {
+  color: #F5C518;
+}
+
+/* ===== RESPONSIVO ===== */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 15px 30px;
+  }
+
+  .hero h1 {
+    font-size: 2.3rem;
+  }
+
+  .hero p {
+    font-size: 1rem;
+  }
+
+  .produtos, .section {
+    padding: 60px 30px;
+  }
+}
+
+.page-header {
+  text-align: center;
+  padding: 120px 30px 60px;
+  background-color: #F0F2F5; /* tom claro neutro azulado */
+}
+
+.page-header h1 {
+  font-family: 'Playfair Display', serif;
+  color: #1C3F60; /* azul principal */
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+.page-header p {
+  color: #2E2E2E;
+  font-size: 1.1rem;
+}
+
+/* ===== REGIÕES ===== */
+.regioes-lista {
+  padding: 60px;
+  display: grid;
+  gap: 40px;
+  max-width: 900px;
+  margin: auto;
+}
+
+.regiao {
+  background: #fff;
+  border-left: 4px solid #F5C518; /* destaque em amarelo moderno */
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  transition: 0.3s;
+}
+
+.regiao:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 15px rgba(28,63,96,0.15);
+}
+
+/* ===== SOBRE ===== */
+.sobre-texto {
+  max-width: 800px;
+  margin: 0 auto 80px;
+  padding: 0 20px;
+  font-size: 1.05rem;
+  color: #1C3F60;
+  line-height: 1.8;
+}
+
+.sobre-texto strong {
+  color: #F5C518;
+}
+
+/* ===== CONTATO ===== */
+.contato-form {
+  max-width: 600px;
+  margin: 0 auto 80px;
+  padding: 0 20px;
+}
+
+.contato-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.contato-form label {
+  font-weight: 600;
+  color: #1C3F60;
+}
+
+.contato-form input,
+.contato-form textarea {
+  border: 1px solid #C8D1DA;
+  padding: 10px 15px;
+  border-radius: 8px;
+  outline: none;
+  font-family: 'Poppins', sans-serif;
+  transition: 0.3s;
+  background: #fff;
+}
+
+.contato-form input:focus,
+.contato-form textarea:focus {
+  border-color: #1C3F60;
+  box-shadow: 0 0 6px rgba(28,63,96,0.25);
+}
+
+.contato-form button {
+  background: #F5C518;
+  color: #1C3F60;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 25px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+  font-weight: 600;
+}
+
+.contato-form button:hover {
+  background: #1C3F60;
+  color: #fff;
+}
+

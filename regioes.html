@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Regiões — Brusa</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ====== Busca e Filtros ====== */
+    .filtro-container {
+      max-width: 900px;
+      margin: 40px auto;
+      text-align: center;
+    }
+
+    .filtro-container input {
+      width: 60%;
+      padding: 10px 15px;
+      border-radius: 25px;
+      border: 2px solid #1C3F60;
+      font-size: 1rem;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    .filtro-container input:focus {
+      border-color: #F5C518;
+      box-shadow: 0 0 5px rgba(245,197,24,0.5);
+    }
+
+    .filtros-botoes {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .filtros-botoes button {
+      background: #1C3F60;
+      color: white;
+      border: none;
+      border-radius: 20px;
+      padding: 8px 18px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: 500;
+    }
+
+    .filtros-botoes button:hover,
+    .filtros-botoes button.active {
+      background: #F5C518;
+      color: #1C3F60;
+    }
+
+    /* ====== Produtos ====== */
+    .produtos-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      padding: 40px 60px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .produto {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      text-align: center;
+      transition: 0.3s;
+      overflow: hidden;
+    }
+
+    .produto:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+    }
+
+    .produto img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .produto h3 {
+      margin: 12px 0 6px;
+      font-family: 'Playfair Display', serif;
+      color: #1C3F60;
+    }
+
+    .produto p {
+      color: #333;
+      font-size: 0.95rem;
+      padding: 0 10px 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="logo">BRUSA</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="colecoes.html">Coleções</a></li>
+        <li><a href="regioes.html" class="active">Regiões</a></li>
+        <li><a href="sobre.html">Sobre</a></li>
+        <li><a href="contato.html">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="page-header">
+    <h1>Regiões do Brasil</h1>
+    <p>Busque por sua brusa favorita ou explore por região.</p>
+  </section>
+
+  <!-- FILTROS E BUSCA -->
+  <div class="filtro-container">
+    <input type="text" id="buscaInput" placeholder="Pesquise por nome da brusa...">
+    <div class="filtros-botoes">
+      <button class="active" data-regiao="todas">Todas</button>
+      <button data-regiao="norte">Norte</button>
+      <button data-regiao="nordeste">Nordeste</button>
+      <button data-regiao="centro-oeste">Centro-Oeste</button>
+      <button data-regiao="sudeste">Sudeste</button>
+      <button data-regiao="sul">Sul</button>
+    </div>
+  </div>
+
+  <!-- PRODUTOS -->
+  <section class="produtos-container" id="listaProdutos"></section>
+
+  <!-- Shared footer placeholder -->
+  <div id="site-footer" data-include="includes/footer.html"></div>
+
+  <link rel="stylesheet" href="assets/css/footer.css">
+  <script src="assets/js/footer-loader.js" defer></script>
+
+  <script>
+    // ====== Lista de produtos ======
+    const produtos = [
+      {
+        nome: "Brusa Sertão",
+        regiao: "nordeste",
+        imagem: "https://via.placeholder.com/300x220?text=Brusa+Sertão",
+        descricao: "Inspirada nas cores e na força do sertão nordestino."
+      },
+      {
+        nome: "Brusa Amazônia",
+        regiao: "norte",
+        imagem: "https://via.placeholder.com/300x220?text=Brusa+Amazônia",
+        descricao: "Verde e vida: um tributo às florestas do Norte."
+      },
+      {
+        nome: "Brusa Cerrado",
+        regiao: "centro-oeste",
+        imagem: "https://via.placeholder.com/300x220?text=Brusa+Cerrado",
+        descricao: "Leveza e tons terrosos que traduzem o coração do Brasil."
+      },
+      {
+        nome: "Brusa Paulista",
+        regiao: "sudeste",
+        imagem: "https://via.placeholder.com/300x220?text=Brusa+Paulista",
+        descricao: "Sofisticação urbana com um toque de tradição."
+      },
+      {
+        nome: "Brusa Gaúcha",
+        regiao: "sul",
+        imagem: "https://via.placeholder.com/300x220?text=Brusa+Gaúcha",
+        descricao: "Elegância fria e atemporal do Sul do país."
+      }
+    ];
+
+    const listaProdutos = document.getElementById("listaProdutos");
+    const botoesFiltro = document.querySelectorAll(".filtros-botoes button");
+    const buscaInput = document.getElementById("buscaInput");
+
+    // ====== Renderiza os produtos ======
+    function renderizarProdutos(filtroRegiao = "todas", busca = "") {
+      listaProdutos.innerHTML = "";
+
+      const filtrados = produtos.filter(produto => {
+        const matchRegiao = filtroRegiao === "todas" || produto.regiao === filtroRegiao;
+        const matchBusca = produto.nome.toLowerCase().includes(busca.toLowerCase());
+        return matchRegiao && matchBusca;
+      });
+
+      if (filtrados.length === 0) {
+        listaProdutos.innerHTML = "<p>Nenhuma brusa encontrada.</p>";
+        return;
+      }
+
+      filtrados.forEach(p => {
+        const card = document.createElement("div");
+        card.classList.add("produto");
+        card.innerHTML = `
+          <img src="${p.imagem}" alt="${p.nome}">
+          <h3>${p.nome}</h3>
+          <p>${p.descricao}</p>
+        `;
+        listaProdutos.appendChild(card);
+      });
+    }
+
+    // ====== Eventos de filtro ======
+    botoesFiltro.forEach(btn => {
+      btn.addEventListener("click", () => {
+        botoesFiltro.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderizarProdutos(btn.dataset.regiao, buscaInput.value);
+      });
+    });
+
+    // ====== Evento de busca ======
+    buscaInput.addEventListener("input", () => {
+      const ativo = document.querySelector(".filtros-botoes .active").dataset.regiao;
+      renderizarProdutos(ativo, buscaInput.value);
+    });
+
+    // Renderiza ao carregar
+    renderizarProdutos();
+  </script>
+</body>
+</html>

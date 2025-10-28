@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Coleções — Brusa</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --azul:#1C3F60;
+      --amarelo:#F5C518;
+      --bg:#F8F9FB;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Poppins',sans-serif;background:var(--bg);color:#2E2E2E;}
+    header{position:fixed;top:0;left:0;right:0;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,0.04);
+      display:flex;align-items:center;justify-content:space-between;padding:18px 60px;z-index:1000;}
+    .logo{font-family:'Playfair Display',serif;color:var(--azul);font-size:1.8rem;font-weight:700}
+    nav ul{display:flex;gap:28px;list-style:none;align-items:center}
+    nav a{color:var(--azul);text-decoration:none;font-weight:500;transition:color .2s}
+    nav a:hover{color:var(--amarelo)}
+    .icone-carrinho{position:relative;background:var(--azul);color:#fff;border-radius:50%;width:44px;height:44px;
+      display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1.05rem;transition:.2s;}
+    .icone-carrinho:hover{background:var(--amarelo);color:var(--azul)}
+    #contadorCarrinho{position:absolute;top:-6px;right:-6px;background:var(--amarelo);color:var(--azul);
+      width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+      font-size:.72rem;font-weight:700;}
+    main{padding:140px 60px 80px;max-width:1300px;margin:0 auto;text-align:center}
+    main h1{font-family:'Playfair Display',serif;color:var(--azul);font-size:2.4rem;margin-bottom:10px}
+    main p{color:#555;max-width:760px;margin:0 auto 48px}
+    .produtos{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:36px}
+    .produto{background:#fff;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,0.04);
+      overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:.25s;}
+    .produto:hover{transform:translateY(-6px);box-shadow:0 12px 32px rgba(0,0,0,0.08)}
+    .produto img{width:100%;height:260px;object-fit:cover}
+    .produto .info{padding:18px;flex:1;display:flex;flex-direction:column}
+    .produto h3{font-family:'Playfair Display',serif;color:var(--azul);font-size:1.25rem;margin-bottom:6px}
+    .produto p{color:#666;font-size:.95rem;margin-bottom:10px;flex:1}
+    .preco{color:var(--azul);font-weight:700;font-size:1.05rem;margin-bottom:12px}
+    .btn-adicionar{background:var(--azul);color:#fff;border:none;padding:12px 14px;border-radius:10px;cursor:pointer;font-weight:600;width:100%;margin-top:8px;transition:.18s}
+    .btn-adicionar:hover{background:var(--amarelo);color:var(--azul)}
+    .overlay{position:fixed;inset:0;background:rgba(0,0,0,0.36);display:none;z-index:1500}
+    .overlay.ativo{display:block}
+    .carrinho{position:fixed;top:0;right:0;width:100%;max-width:420px;height:100vh;background:#fff;
+      transform:translateX(100%);transition:transform .4s cubic-bezier(0.4, 0, 0.2, 1);z-index:2000;
+      display:flex;flex-direction:column;box-shadow:-2px 0 12px rgba(0,0,0,0.15);}
+    .carrinho.ativo{transform:translateX(0)}
+    .carrinho header{padding:20px;border-bottom:1px solid #e5e5e5;background:#fff;
+      display:flex;justify-content:space-between;align-items:center;position:relative}
+    .carrinho header h2{margin:0;font-family:'Poppins',sans-serif;color:#111;
+      font-size:1rem;font-weight:500;text-transform:uppercase;letter-spacing:0.5px}
+    .fechar-carrinho{background:none;border:0;padding:8px;font-size:1.2rem;cursor:pointer;
+      color:#666;transition:color .2s;line-height:1}
+    .fechar-carrinho:hover{color:#111}
+    .carrinho-conteudo{padding:0;overflow-y:auto;flex:1;background:#fff}
+    .item-carrinho{display:flex;padding:20px;border-bottom:1px solid #e5e5e5;position:relative;gap:15px}
+    .item-carrinho img{width:100px;height:100px;object-fit:cover;background:#f7f7f7;border:1px solid #e5e5e5}
+    .item-info{flex:1;padding-right:30px}
+    .item-info h4{margin:0 0 8px;color:#111;font-size:0.9rem;font-weight:500;text-transform:uppercase}
+    .item-info p{margin:0;color:#666;font-size:1rem;font-weight:500}
+    .remover{position:absolute;right:20px;top:50%;transform:translateY(-50%);
+      background:none;border:0;color:#999;cursor:pointer;padding:8px;font-size:1.1rem;
+      transition:color .2s;display:flex;align-items:center;justify-content:center}
+    .remover:hover{color:#111}
+    .carrinho footer{padding:20px;border-top:1px solid #e5e5e5;background:#fff}
+    .subtotal{display:flex;justify-content:space-between;align-items:center;
+      margin-bottom:20px;padding-bottom:15px;border-bottom:1px solid #e5e5e5}
+    .subtotal span{font-size:0.9rem;text-transform:uppercase;letter-spacing:0.5px}
+    .subtotal strong{font-size:1.1rem;font-weight:600}
+    .checkout{background:#111;color:#fff;border:0;width:100%;padding:16px;
+      font-size:0.9rem;font-weight:500;text-transform:uppercase;letter-spacing:0.5px;
+      border-radius:4px;cursor:pointer;transition:all .2s}
+    .checkout:hover{background:var(--amarelo);color:#111}
+    .carrinho-vazio{text-align:center;padding:60px 20px}
+    .carrinho-vazio p{margin:0;color:#666;font-size:0.9rem;text-transform:uppercase;letter-spacing:0.5px}
+    footer{padding:40px 20px;text-align:center;color:#888;border-top:1px solid #eee;margin-top:40px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">BRUSA</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="colecoes.html">Coleções</a></li>
+        <li><a href="regioes.html">Regiões</a></li>
+        <li><a href="sobre.html">Sobre</a></li>
+        <li><a href="contato.html">Contato</a></li>
+      </ul>
+    </nav>
+    <div class="icone-carrinho" id="abrirCarrinho" aria-label="Abrir carrinho" title="Abrir carrinho">
+      🛒
+      <span id="contadorCarrinho">0</span>
+    </div>
+  </header>
+
+  <main>
+    <h1>Ofertas e Coleções</h1>
+    <p>Explore nossas brusas em promoção — clique no cartão para ver o produto ou adicione diretamente ao carrinho.</p>
+    <div class="produtos" id="listaProdutos"></div>
+  </main>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="carrinho" id="carrinho">
+    <header>
+      <h2>Carrinho</h2>
+      <button class="fechar-carrinho" id="fecharCarrinho" aria-label="Fechar carrinho">×</button>
+    </header>
+    <div class="carrinho-conteudo" id="carrinhoConteudo">
+      <div class="carrinho-vazio">
+        <p>Seu carrinho está vazio</p>
+      </div>
+    </div>
+    <footer>
+      <div class="subtotal">
+        <span>Subtotal</span>
+        <strong id="subtotalValor">R$ 0,00</strong>
+      </div>
+      <button class="checkout">Finalizar Compra</button>
+    </footer>
+  </aside>
+
+  <!-- Shared footer placeholder -->
+  <div id="site-footer" data-include="includes/footer.html"></div>
+
+  <link rel="stylesheet" href="assets/css/footer.css">
+  <script src="assets/js/footer-loader.js" defer></script>
+
+    <script>
+    /*
+      INSTRUÇÕES PARA TROCA DE IMAGENS DOS PRODUTOS (colecoes.html)
+      - Cada produto no array abaixo possui a propriedade `imagem` que aponta para o arquivo
+        na pasta `Imagens/` (por exemplo: "Imagens/brusa-sertao.jpg").
+      - Para trocar a foto do produto: substitua o arquivo em Imagens/ pelo novo nome, ou
+        edite a propriedade `imagem` aqui para o novo caminho.
+      - Recomendações: largura ~1000px (ou proporcional), formato .jpg/.webp para web, nomes sem espaços.
+      - Se adicionar novos produtos, mantenha o mesmo formato do objeto: { id, nome, preco, imagem, link }.
+      - O template abaixo tem um atributo onerror para evitar quebra se a imagem não for encontrada.
+    */
+    const produtos = [
+      { id:1, nome:"Brusa Sertão", preco:149.90, imagem:"Imagens/brusa-teste.png", link:"blusas/produto-sertao.html" },
+      { id:2, nome:"Brusa Urbana", preco:129.90, imagem:"Imagens/brusa-urbana.jpg", link:"blusas/produto-urbana.html" },
+      { id:3, nome:"Brusa Cerrado", preco:139.90, imagem:"Imagens/brusa-cerrado.jpg", link:"blusas/produto-cerrado.html" }
+    ];
+    const listaProdutos = document.getElementById('listaProdutos');
+    const carrinho = document.getElementById('carrinho');
+    const overlay = document.getElementById('overlay');
+    const abrirCarrinhoBtn = document.getElementById('abrirCarrinho');
+    const fecharCarrinhoBtn = document.getElementById('fecharCarrinho');
+    const carrinhoConteudo = document.getElementById('carrinhoConteudo');
+    const contadorCarrinhoEl = document.getElementById('contadorCarrinho');
+    let itensCarrinho = JSON.parse(localStorage.getItem('carrinhoBrusa')) || [];
+
+    function salvarCarrinho() {
+      localStorage.setItem('carrinhoBrusa', JSON.stringify(itensCarrinho));
+    }
+
+    function montarProdutos(){
+      listaProdutos.innerHTML='';
+      produtos.forEach(p=>{
+  const card=document.createElement('article');
+  card.className='produto';
+  // o onerror abaixo evita que a imagem fique quebrada caso o arquivo não exista;
+  // substitua o caminho em p.imagem ou atualize o arquivo no diretório Imagens/.
+  card.innerHTML=`<img src="${p.imagem}" alt="${p.nome}" onerror="this.onerror=null;this.src='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=='">
+  <div class="info"><h3>${p.nome}</h3><p>Estilo autêntico inspirado nas raízes brasileiras.</p>
+  <div class="preco">R$ ${p.preco.toFixed(2)}</div>
+  <button class="btn-adicionar" data-id="${p.id}">Adicionar ao Carrinho</button></div>`;
+        card.addEventListener('click',ev=>{
+          if(ev.target.closest('.btn-adicionar'))return;
+          window.location.href=p.link;
+        });
+        card.querySelector('.btn-adicionar').addEventListener('click',ev=>{
+          ev.stopPropagation();
+          adicionarAoCarrinho(p);
+        });
+        listaProdutos.appendChild(card);
+      });
+    }
+
+    function adicionarAoCarrinho(produto){
+      itensCarrinho.push(produto);
+      salvarCarrinho();
+      atualizarCarrinhoUI();
+      abrirCarrinho();
+    }
+
+    function atualizarCarrinhoUI(){
+      contadorCarrinhoEl.textContent = itensCarrinho.length;
+      if(itensCarrinho.length === 0){
+        carrinhoConteudo.innerHTML = `
+          <div class="carrinho-vazio">
+            <p>Seu carrinho está vazio</p>
+          </div>`;
+        document.getElementById('subtotalValor').textContent = 'R$ 0,00';
+        return;
+      }
+      
+      const subtotal = itensCarrinho.reduce((total, p) => total + p.preco, 0);
+      document.getElementById('subtotalValor').textContent = `R$ ${subtotal.toFixed(2)}`;
+      
+      carrinhoConteudo.innerHTML = itensCarrinho.map((p,i)=>`
+        <div class="item-carrinho">
+          <img src="${p.imagem}" alt="${p.nome}">
+          <div class="item-info">
+            <h4>${p.nome}</h4>
+            <p>R$ ${p.preco.toFixed(2)}</p>
+          </div>
+          <button class="remover" data-index="${i}" aria-label="Remover item">✕</button>
+        </div>`).join('');
+        
+      carrinhoConteudo.querySelectorAll('.remover').forEach(btn=>{
+        btn.addEventListener('click',e=>{
+          const i=e.target.dataset.index;
+          itensCarrinho.splice(i,1);
+          salvarCarrinho();
+          atualizarCarrinhoUI();
+        });
+      });
+    }
+
+    function abrirCarrinho(){carrinho.classList.add('ativo');overlay.classList.add('ativo')}
+    function fecharCarrinho(){carrinho.classList.remove('ativo');overlay.classList.remove('ativo')}
+
+    abrirCarrinhoBtn.addEventListener('click',abrirCarrinho);
+    fecharCarrinhoBtn.addEventListener('click',fecharCarrinho);
+    overlay.addEventListener('click',fecharCarrinho);
+
+    montarProdutos();
+    atualizarCarrinhoUI();
+  </script>
+</body>
+</html>
